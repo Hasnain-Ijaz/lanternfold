@@ -1,0 +1,124 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Brand colours */
+  --color-aubergine: #2b1640;
+  --color-iris: #6d4ae0;
+  --color-apricot: #ffb070;
+  --color-lilac: #f7f5fc;
+
+  /* Supporting tints, derived from the four brand colours */
+  --color-aubergine-raised: #3a2154;
+  --color-aubergine-line: #58417a;
+  --color-iris-deep: #5234ba;
+  --color-iris-soft: #d8cef7;
+  --color-iris-mist: #ebe6fa;
+  --color-apricot-ink: #c2601a;
+  --color-apricot-soft: #ffe4cc;
+  --color-ink-muted: #5f4f72;
+  --color-dusk: #d3c6e8;
+
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, sans-serif;
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, sans-serif;
+
+  --text-hero: clamp(3rem, 1.6rem + 5.6vw, 6.25rem);
+  --text-hero--line-height: 0.96;
+  --text-hero--letter-spacing: -0.04em;
+  --text-title: clamp(2.25rem, 1.6rem + 2.6vw, 4rem);
+  --text-title--line-height: 1.02;
+  --text-title--letter-spacing: -0.03em;
+
+  --animate-sway: sway 9s ease-in-out infinite alternate;
+
+  @keyframes sway {
+    from {
+      transform: rotate(-1.4deg);
+    }
+    to {
+      transform: rotate(1.4deg);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    background: var(--color-aubergine);
+  }
+
+  body {
+    background: var(--color-lilac);
+    color: var(--color-aubergine);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Two-tone ring, so focus stays visible on dark, light and apricot areas. */
+  :focus-visible {
+    outline: 2px solid var(--color-lilac);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px var(--color-iris);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+/* A flat panel with its top-right corner folded over. */
+@utility fold-panel {
+  --fold: clamp(2rem, 5vw, 4.5rem);
+  position: relative;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--fold)) 0,
+    100% var(--fold),
+    100% 100%,
+    0 100%
+  );
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: var(--fold);
+    height: var(--fold);
+    background: linear-gradient(
+      45deg,
+      var(--fold-color, var(--color-iris-soft)) 50%,
+      transparent 50%
+    );
+    pointer-events: none;
+  }
+}
+
+/* The sample brief opens like a leaflet on tablets and larger screens. */
+@utility leaflet-pane {
+  @media (width >= 48rem) {
+    transform: perspective(1400px) rotateY(var(--pane-angle));
+    transform-origin: var(--pane-origin);
+    transition: transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
