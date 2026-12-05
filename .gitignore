@@ -9,3 +9,6 @@ dist
 .env
 .env.*
 !.env.example
+
+# Local portfolio screenshots (kept on this computer only)
+portfolio-assets/
